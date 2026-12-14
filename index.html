@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1013">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Lunia Truck Control</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="rotate">
+    <div class="phone"></div>
+    <p>Tourne ton téléphone en mode paysage</p>
+  </div>
+
+  <main class="cab">
+    <!-- Volant -->
+    <section class="wheel-col">
+      <div class="wheel" id="wheel" role="slider" aria-label="Volant" aria-valuemin="-540" aria-valuemax="540" aria-valuenow="0">
+        <div class="rim"></div>
+        <i class="mark"></i>
+        <span class="spoke a"></span><span class="spoke b"></span><span class="spoke c"></span>
+        <div class="hub"><b>LUNIA</b></div>
+      </div>
+      <div class="steer-read"><span id="steerValue">0°</span><small>Fais tourner le volant</small></div>
+    </section>
+
+    <!-- Tableau de bord -->
+    <section class="dash">
+      <div class="topline">
+        <div class="status"><i></i><span id="connection">Mode démo</span></div>
+        <div class="tools">
+          <button id="modeBtn" class="tool">Boîte : Manuelle</button>
+          <button id="contactBtn" class="tool">Contact</button>
+          <button id="soundBtn" class="tool on">Son</button>
+          <button id="fsBtn" class="tool">Plein écran</button>
+        </div>
+      </div>
+
+      <div class="cluster">
+        <svg viewBox="0 0 200 200" class="gauge" aria-label="Compteur de vitesse">
+          <circle cx="100" cy="100" r="97" class="bezel"/><circle cx="100" cy="100" r="91" class="face"/>
+          <g id="tSpeed"></g>
+          <text x="100" y="146" class="unit">km/h</text>
+          <g id="needleS" class="needle"><path d="M97 106 L100 24 L103 106Z"/><circle cx="100" cy="100" r="8"/></g>
+        </svg>
+        <div class="digital">
+          <div id="gearDisplay">N</div>
+          <div class="num"><span id="speed">0</span><small>km/h</small></div>
+          <div class="num sm"><span id="rpm">0</span><small>tr/min</small></div>
+        </div>
+        <svg viewBox="0 0 200 200" class="gauge" aria-label="Compte-tours">
+          <circle cx="100" cy="100" r="97" class="bezel"/><circle cx="100" cy="100" r="91" class="face"/>
+          <g id="tRpm"></g>
+          <text x="100" y="146" class="unit">×100 tr/min</text>
+          <g id="needleR" class="needle"><path d="M97 106 L100 24 L103 106Z"/><circle cx="100" cy="100" r="8"/></g>
+        </svg>
+        <p id="msg" class="msg">Contact coupé</p>
+      </div>
+
+      <div class="lamps">
+        <i data-lamp="left" class="amber" title="Clignotant gauche">◀</i>
+        <i data-lamp="right" class="amber" title="Clignotant droit">▶</i>
+        <i data-lamp="high" class="blue" title="Phares">☼</i>
+        <i data-lamp="park" class="red" title="Frein à main">P</i>
+        <i data-lamp="eb" class="amber" title="Frein moteur">E</i>
+        <i data-lamp="over" class="red" title="Surrégime">▲</i>
+        <i data-lamp="off" class="red" title="Moteur coupé">OFF</i>
+      </div>
+
+      <div class="quick">
+        <button data-toggle="left" class="extra">↶<small>Gauche</small></button>
+        <button data-toggle="hazard" class="extra">⚠<small>Warning</small></button>
+        <button data-toggle="right" class="extra">↷<small>Droite</small></button>
+        <button data-toggle="headlights" class="extra">☼<small>Phares</small></button>
+        <button id="horn" class="extra horn">♫<small>Klaxon</small></button>
+        <button data-toggle="wipers" class="extra">▤<small>Essuie-glace</small></button>
+        <button data-toggle="engineBrake" class="extra">E<small>Frein moteur</small></button>
+        <button data-toggle="parking" class="extra active">P<small>Frein à main</small></button>
+      </div>
+    </section>
+
+    <!-- Boîte de vitesses -->
+    <section class="gears">
+      <div class="gear-grid" id="gearGrid">
+        <button data-gear="R">R</button><button data-gear="N" class="selected">N</button><button data-gear="D">D</button>
+        <button data-gear="1">1</button><button data-gear="2">2</button>
+        <button data-gear="3">3</button><button data-gear="4">4</button>
+        <button data-gear="5">5</button><button data-gear="6">6</button>
+        <button data-gear="7">7</button><button data-gear="8">8</button>
+        <button data-gear="9">9</button><button data-gear="10">10</button>
+        <button data-gear="11">11</button><button data-gear="12">12</button>
+      </div>
+    </section>
+
+    <!-- Pédales -->
+    <section class="pedals">
+      <div class="pedal clutch" data-hold="clutch"><i class="meter"></i><div class="pad"></div><span>Embrayage</span></div>
+      <div class="pedal brake" data-hold="brake"><i class="meter"></i><div class="pad"></div><span>Frein</span></div>
+      <div class="pedal accel" data-hold="accelerator"><i class="meter"></i><div class="pad"></div><span>Accélérateur</span></div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
